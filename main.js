@@ -54,7 +54,7 @@ window.googleTranslateElementInit = function () {
     new window.google.translate.TranslateElement(
         {
             pageLanguage: 'en',
-            layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE,
+            layout: window.google.translate.TranslateElement.InlineLayout.VERTICAL,
             autoDisplay: false
         },
         'google_translate_element'

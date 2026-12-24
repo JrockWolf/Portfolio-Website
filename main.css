@@ -230,7 +230,8 @@ ul { list-style: none; padding: 0; margin: 0; }
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 14px 16px;
-    min-width: 200px;
+    width: 260px;
+    max-width: calc(100vw - 32px);
     box-shadow: var(--shadow-md);
     display: none;
     z-index: 500;
@@ -264,6 +265,20 @@ body { top: 0 !important; }
 .goog-te-gadget-simple span,
 .goog-te-gadget-simple .goog-te-menu-value { color: var(--text-muted) !important; }
 .goog-te-gadget img { display: none !important; }
+.goog-te-gadget .goog-te-combo {
+    display: block;
+    width: 100%;
+    margin: 0 0 10px !important;
+    padding: 9px 10px;
+    font: 500 1rem 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+}
+.goog-te-gadget .goog-te-combo:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.goog-te-gadget a { color: var(--text-muted) !important; }
 #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
 
 /* ── Mobile Nav ── */
@@ -847,8 +862,9 @@ body { top: 0 !important; }
     /* Bigger touch targets in mobile nav */
     .nav-mobile a { padding: 13px 0; }
 
-    /* Prevent translate dropdown from clipping off-screen */
-    .translate-dropdown { min-width: 170px; }
+    /* Anchor the translate dropdown to the nav so it can't clip off-screen */
+    .translator-wrapper { position: static; }
+    .translate-dropdown { right: 16px; }
 }
 
 /* Phones */
