@@ -35,6 +35,7 @@ const translateDropdown = document.getElementById('translate-dropdown');
 
 translateBtn.addEventListener('click', (e) => {
     e.stopPropagation();
+    loadGoogleTranslate();
     translateDropdown.classList.toggle('open');
 });
 
@@ -59,6 +60,25 @@ window.googleTranslateElementInit = function () {
         'google_translate_element'
     );
 };
+
+// Google's script is only requested when a visitor opens the translator, or
+// when they already picked a language on an earlier visit.
+let translateRequested = false;
+
+function loadGoogleTranslate() {
+    if (translateRequested) return;
+    translateRequested = true;
+
+    const script = document.createElement('script');
+    script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    script.onerror = () => {
+        translateRequested = false;
+        script.remove();
+    };
+    document.head.appendChild(script);
+}
+
+if (/(?:^|;\s*)googtrans=/.test(document.cookie)) loadGoogleTranslate();
 
 // ── Mobile Menu ───────────────────────
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
